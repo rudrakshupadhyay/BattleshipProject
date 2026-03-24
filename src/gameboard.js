@@ -14,6 +14,7 @@ export default class Gameboard {
     );
   }
   placeShip(ship, x, y, direction) {
+    if(this.shipsList.length >= 4) return false;
     const len = ship.length;
 
     if (x < 0 || y < 0) return false;
