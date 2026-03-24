@@ -1,4 +1,4 @@
-import Ship from "./ship.js";
+import Ship from './ship.js';
 
 export default class Gameboard {
   // 1 --> already miss , null --> empty
@@ -14,26 +14,26 @@ export default class Gameboard {
     );
   }
   placeShip(ship, x, y, direction) {
-    if(this.shipsList.length >= 4) return false;
+    if (this.shipsList.length >= 4) return false;
     const len = ship.length;
 
     if (x < 0 || y < 0) return false;
 
-    if (direction === "horizontal" && y + len > this.size) return false;
-    if (direction === "vertical" && x + len > this.size) return false;
+    if (direction === 'horizontal' && y + len > this.size) return false;
+    if (direction === 'vertical' && x + len > this.size) return false;
 
     // overlap check
     for (let i = 0; i < len; i++) {
-      const r = direction === "horizontal" ? x : x + i;
-      const c = direction === "horizontal" ? y + i : y;
+      const r = direction === 'horizontal' ? x : x + i;
+      const c = direction === 'horizontal' ? y + i : y;
 
       if (this.matrix[r][c] !== null) return false;
     }
 
     // placement
     for (let i = 0; i < len; i++) {
-      const r = direction === "horizontal" ? x : x + i;
-      const c = direction === "horizontal" ? y + i : y;
+      const r = direction === 'horizontal' ? x : x + i;
+      const c = direction === 'horizontal' ? y + i : y;
       this.matrix[r][c] = ship;
     }
 
@@ -41,20 +41,21 @@ export default class Gameboard {
     return true;
   }
   receiveAttack(x, y) {
-    if (x < 0 || x >= this.size || y < 0 || y >= this.size) return "invalid";
+    if (x < 0 || x >= this.size || y < 0 || y >= this.size) return 'invalid';
     if (this.attackedElement[x][y]) {
-      return "invalid";
+      return 'invalid';
     } else if (this.matrix[x][y] === null) {
       this.missedList.push([x, y]);
       this.attackedElement[x][y] = true;
-      return "miss";
+      return 'miss';
     } else {
       this.matrix[x][y].hit();
       this.attackedElement[x][y] = true;
-      return "hit";
+      return 'hit';
     }
   }
   allShipSunk() {
     return this.shipsList.every((ship) => ship.isSunk());
   }
 }
+export { Ship };

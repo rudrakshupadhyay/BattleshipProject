@@ -1,8 +1,8 @@
-import Gameboard from "./gameboard";
-
-class Player{
-    constructor(type){
-        this.type = type;
-        this.board = new Gameboard();
-    }
+import Gameboard from './gameboard.js';
+export { Ship } from './gameboard.js';
+export default class Player {
+  constructor(type) {
+    this.type = type;
+    this.board = new Gameboard();
+  }
 }
