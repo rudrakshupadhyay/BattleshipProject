@@ -54,7 +54,7 @@ export default class Gameboard {
       return 'hit';
     }
   }
-  allShipSunk() {
+  allShipsSunk() {
     return this.shipsList.every((ship) => ship.isSunk());
   }
 }

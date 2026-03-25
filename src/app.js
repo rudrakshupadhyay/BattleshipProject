@@ -1,8 +1,5 @@
 import Player, { Ship } from './player.js';
 
-const humanPlayer = new Player('human');
-const computerPlayer = new Player('computer');
-
 function putShip(player, x, y, len, direction) {
   const newShip = new Ship(len);
   return player.board.placeShip(newShip, x, y, direction);
@@ -11,17 +8,26 @@ function attack(player, x, y) {
   return player.board.receiveAttack(x, y);
 }
 function isLose(player) {
-  return player.board.allShipSunk();
+  return player.board.allShipsSunk();
+}
+function switchPlayer() {
+  currentTurn = currentTurn === player2 ? player1 : player2;
+}
+function isGameOver(defender) {
+  if (isLose(defender)) {
+    winner = currentTurn;
+    gameOver = true;
+  }
 }
 function initBoard(player) {
   const shipSizes = [5, 4, 3, 2];
-
+  const boardSize = player.board.size;
   for (let len of shipSizes) {
     let placed = false;
 
     while (!placed) {
-      const x = Math.floor(Math.random() * 10);
-      const y = Math.floor(Math.random() * 10);
+      const x = Math.floor(Math.random() * boardSize);
+      const y = Math.floor(Math.random() * boardSize);
       const direction = Math.random() < 0.5 ? 'horizontal' : 'vertical';
 
       placed = putShip(player, x, y, len, direction);
@@ -29,13 +35,35 @@ function initBoard(player) {
   }
 }
 function makeRandomAttack(player) {
+  if (gameOver) return;
   let currentstatus = 'invalid';
   let x;
   let y;
+  const boardSize = player.board.size;
   while (currentstatus === 'invalid') {
-    x = Math.floor(Math.random() * 10);
-    y = Math.floor(Math.random() * 10);
+    x = Math.floor(Math.random() * boardSize);
+    y = Math.floor(Math.random() * boardSize);
     currentstatus = attack(player, x, y);
   }
+  isGameOver(player);
+  if (!gameOver) switchPlayer();
   return { x, y, currentstatus };
 }
+function manualAtack(player, x, y) {
+  if (gameOver) return;
+  if (currentTurn.type === 'computer') return;
+  const status = attack(player, x, y);
+  if (status === 'invalid') return;
+  isGameOver(player);
+  if (!gameOver) switchPlayer();
+  return status;
+}
+function initGame() {
+  initBoard(player1);
+  initBoard(player2);
+}
+const player1 = new Player('human');
+const player2 = new Player('computer');
+let currentTurn = player1;
+let gameOver = false;
+let winner = null;
