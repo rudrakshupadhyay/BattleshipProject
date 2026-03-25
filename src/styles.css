@@ -1,4 +1,78 @@
-/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
 body {
-  background-color: rebeccapurple;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+.startWindow {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #141D30, #1f2a44);
+}
+.anchor-icon{
+  width: 60px;
+  color: #5DA9FF;
+}
+.content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.contentBottom{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.battleship-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: rgb(255, 255, 255);
+  font-size: xx-large;
+}
+.moto{
+  color: #5DA9FF;
+  font-weight: 700;
+  font-size: x-small;
+  letter-spacing: 2px;
+}
+.gamebnt{
+  background-color: #237ee7;
+  color: white;
+  padding: 5px 20px;
+  border: 1px solid white;
+  border-radius: 2.5px;
+  font-weight: 700;
 }

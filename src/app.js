@@ -59,11 +59,20 @@ function manualAtack(player, x, y) {
   return status;
 }
 function initGame() {
+  player1 = new Player('human');
+  player2 = new Player('computer');
+  currentTurn = player1;
+  gameOver = false;
+  winner = null;
   initBoard(player1);
   initBoard(player2);
 }
-const player1 = new Player('human');
-const player2 = new Player('computer');
-let currentTurn = player1;
-let gameOver = false;
-let winner = null;
+function getGameState() {
+  return { currentTurn, gameOver, winner }
+}
+let player1;
+let player2;
+let currentTurn;
+let gameOver;
+let winner;
+export { initGame, getGameState };
