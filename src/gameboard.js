@@ -57,5 +57,11 @@ export default class Gameboard {
   allShipsSunk() {
     return this.shipsList.every((ship) => ship.isSunk());
   }
+  clear() {
+    this.matrix = Array.from({ length: this.size }, () =>
+      Array(this.size).fill(null),
+    );
+    this.shipsList = [];
+  }
 }
 export { Ship };

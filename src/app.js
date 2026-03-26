@@ -20,6 +20,7 @@ function isGameOver(defender) {
   }
 }
 function initBoard(player) {
+  player.board.clear();
   const shipSizes = [5, 4, 3, 2];
   const boardSize = player.board.size;
   for (let len of shipSizes) {
@@ -68,11 +69,11 @@ function initGame() {
   initBoard(player2);
 }
 function getGameState() {
-  return { currentTurn, gameOver, winner }
+  return { currentTurn, gameOver, winner };
 }
 let player1;
 let player2;
 let currentTurn;
 let gameOver;
 let winner;
-export { initGame, getGameState };
+export { initGame, getGameState, initBoard };

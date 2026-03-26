@@ -1,5 +1,4 @@
 // index.js
 import './styles.css';
-import { initGame, getGameState } from './app.js';
-initGame();
+import "./userinterface.js";
 console.log('greeting');

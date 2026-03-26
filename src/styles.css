@@ -32,24 +32,28 @@ select {
 }
 
 .startWindow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
   min-height: 100vh;
   min-width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #141D30, #1f2a44);
+  background: linear-gradient(135deg, #141d30, #1f2a44);
 }
-.anchor-icon{
+.anchor-icon {
   width: 60px;
-  color: #5DA9FF;
+  color: #5da9ff;
 }
-.content{
+.content {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
 }
-.contentBottom{
+.contentBottom {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -62,17 +66,184 @@ select {
   color: rgb(255, 255, 255);
   font-size: xx-large;
 }
-.moto{
-  color: #5DA9FF;
+.moto {
+  color: #5da9ff;
   font-weight: 700;
   font-size: x-small;
   letter-spacing: 2px;
 }
-.gamebnt{
+.gamebnt {
   background-color: #237ee7;
   color: white;
   padding: 5px 20px;
   border: 1px solid white;
   border-radius: 2.5px;
   font-weight: 700;
+}
+/* fleetSetup */
+
+.fleetSetup {
+  position: relative;
+  
+  z-index: 100;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #141d30, #1f2a44);
+}
+.setUp {
+  display: flex;
+  gap: 20px;
+}
+.fleetSetupTop {
+  font-size: x-large;
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+.info,
+.board {
+  background-color: #141d30;
+  border: 0.5px solid rgb(60, 89, 109);
+  border-radius: 10px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.shipsInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fieldName {
+  color: #aeb8c5;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.currShip {
+  background: #1f2a3a;
+  color: #aeb8c5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  border: 0.5px solid rgb(60, 89, 109);
+}
+.listOfShips {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ship {
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.currShipName {
+  font-size: 17px;
+  font-weight: 700;
+}
+.lenContainer {
+  padding: 15px 25px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  gap: 7px;
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+}
+
+.spanDot {
+  width: 15px;
+  height: 15px;
+  background: #aeb8c5;
+  border-radius: 50%;
+}
+.bullet {
+  width: 10px;
+  height: 10px;
+  background: #aeb8c5;
+  border-radius: 50%;
+}
+.count {
+  color: #aeb8c5;
+  font-size: 15px;
+  font-family: monospace;
+}
+/* divider */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: #2f3f57; /* line color */
+}
+
+.dividerDot {
+  width: 10px;
+  height: 10px;
+  background: #5d6d85; /* dot color */
+  border-radius: 50%;
+  margin: 0 10px;
+}
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.randomBnt {
+  background-color: #141d30;
+  border: 0.5px solid rgb(60, 89, 109);
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #aeb8c5;
+  font-size: small;
+  font-weight: 700;
+}
+.launchBattle {
+  display: flex;
+  flex-direction: column;
+}
+.launchbnt {
+  background-color: #070c18;
+  border: 5px solid rgb(60, 89, 109);
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #aeb8c5;
+  font-size: 15px;
+  font-weight: 700;
+}
+.board{
+  flex: 1;
+}
+.boardTop {
+  color: #aeb8c5;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.boardMatrix{
+  width: 90vmin;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(10,1fr);
+  gap: 2px;
+}
+.cell{
+  aspect-ratio: 1/1;
+  border: 1px solid white;
+  border-radius: 5px;
+}
+.holdShip{
+  background-color: white;
 }
