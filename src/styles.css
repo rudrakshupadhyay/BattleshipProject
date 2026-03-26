@@ -66,7 +66,8 @@ select {
   color: rgb(255, 255, 255);
   font-size: xx-large;
 }
-.moto {
+.moto,
+.gameTopMessage {
   color: #5da9ff;
   font-weight: 700;
   font-size: x-small;
@@ -84,7 +85,7 @@ select {
 
 .fleetSetup {
   position: relative;
-  
+
   z-index: 100;
   min-height: 100vh;
   background: linear-gradient(135deg, #141d30, #1f2a44);
@@ -224,7 +225,7 @@ select {
   font-size: 15px;
   font-weight: 700;
 }
-.board{
+.board {
   flex: 1;
 }
 .boardTop {
@@ -232,18 +233,65 @@ select {
   font-weight: 800;
   letter-spacing: 3px;
 }
-.boardMatrix{
+.boardMatrix {
   width: 90vmin;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(10,1fr);
+  grid-template-columns: repeat(10, 1fr);
   gap: 2px;
 }
-.cell{
+.cell {
   aspect-ratio: 1/1;
   border: 1px solid white;
   border-radius: 5px;
 }
-.holdShip{
+.holdShip {
   background-color: white;
+}
+/* mainWindow */
+.gameWindow {
+  position: relative;
+  z-index: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #141d30, #1f2a44);
+}
+.gameTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+.gameWindowtop {
+  font-size: xx-large;
+  color: white;
+  font-weight: 800;
+}
+.mainGameContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 10px;
+}
+.score {
+  background-color: #141d30;
+  border: 0.5px solid rgb(60, 89, 109);
+  border-radius: 10px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.playerType,
+.playerHit,
+.playerMiss {
+  color: #aeb8c5;
+  font-size: 15px;
+  font-weight: 500;
+}
+.playerHit{
+  color: lightgreen;
+}
+.playerMiss{
+  color: red;
 }
