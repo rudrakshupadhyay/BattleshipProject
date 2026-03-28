@@ -13,16 +13,36 @@ function creatMatrix(element) {
     }
   }
 }
-
+function upDateCurrentPlayer() {
+  currPlayerName.textContent = getGameState().currentTurn.type;
+}
+function updateScore() {
+  const state = getGameState();
+  const ships1 = state.player1.board.shipsList;
+  const ships2 = state.player2.board.shipsList;
+  let cnt1 = 0;
+  for (let it of ships1) {
+    cnt1 += it.numhit;
+  }
+  let cnt2 = 0;
+  for (let it of ships2) {
+    cnt2 += it.numhit;
+  }
+  Hit1.textContent = String(cnt1);
+  Miss1.textContent = state.player1.board.missedList.length;
+  Hit2.textContent = String(cnt2);
+  Miss2.textContent = state.player2.board.missedList.length;
+}
 function randerBoard(element, player) {
   const cells = element.children;
+  const playetSize = player.board.size;
   for (let cell of cells) {
     cell.classList.remove('holdShip');
   }
-  for (let r = 0; r < 10; r++) {
-    for (let c = 0; c < 10; c++) {
+  for (let r = 0; r < playetSize; r++) {
+    for (let c = 0; c < playetSize; c++) {
       if (player.board.matrix[r][c] !== null) {
-        const index = r * 10 + c;
+        const index = r * playetSize + c;
         cells[index].classList.add('holdShip');
       }
     }
@@ -34,18 +54,33 @@ const boardMatrix = document.querySelector('.boardMatrix');
 const randomBnt = document.querySelector('.randomBnt');
 const launchbnt = document.querySelector('.launchbnt');
 const fleetSetup = document.querySelector('.fleetSetup');
+const yourboardMatrix = document.querySelector('.yourboardMatrix');
+const computerboardMatrix = document.querySelector('.computerboardMatrix');
+const gameWindow = document.querySelector('.gameWindow');
+const currPlayerName = document.querySelector('.currPlayerName');
+const Hit1 = document.getElementById("Hit1");
+const Miss1 = document.getElementById("Miss1");
+const Hit2 = document.getElementById("Hit2");
+const Miss2 = document.getElementById("Miss2");
 gamebnt.addEventListener('click', () => {
-  startWindow.style.display = 'none';
+  startWindow.classList.add('hidden');
+  fleetSetup.classList.remove('hidden');
 });
 randomBnt.addEventListener('click', () => {
   const state = getGameState();
   initBoard(state.currentTurn);
   randerBoard(boardMatrix, state.currentTurn);
+  randerBoard(yourboardMatrix, state.currentTurn);
 });
 launchbnt.addEventListener('click', () => {
-  fleetSetup.style.display = "none";
+  fleetSetup.classList.add('hidden');
+  gameWindow.classList.remove('hidden');
 });
 creatMatrix(boardMatrix);
+creatMatrix(yourboardMatrix);
+creatMatrix(computerboardMatrix);
 randerBoard(boardMatrix, getGameState().currentTurn);
-
+randerBoard(yourboardMatrix, getGameState().currentTurn);
+upDateCurrentPlayer();
+updateScore();
 export { initGame, getGameState };

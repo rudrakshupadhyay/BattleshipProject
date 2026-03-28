@@ -85,9 +85,9 @@ select {
 
 .fleetSetup {
   position: relative;
-
   z-index: 100;
   min-height: 100vh;
+  display: block;
   background: linear-gradient(135deg, #141d30, #1f2a44);
 }
 .setUp {
@@ -233,7 +233,9 @@ select {
   font-weight: 800;
   letter-spacing: 3px;
 }
-.boardMatrix {
+.boardMatrix,
+.yourboardMatrix,
+.computerboardMatrix {
   width: 90vmin;
   margin: auto;
   display: grid;
@@ -253,6 +255,7 @@ select {
   position: relative;
   z-index: 0;
   min-height: 100vh;
+  display: block;
   background: linear-gradient(135deg, #141d30, #1f2a44);
 }
 .gameTop {
@@ -277,7 +280,7 @@ select {
   background-color: #141d30;
   border: 0.5px solid rgb(60, 89, 109);
   border-radius: 10px;
-  padding: 20px 10px;
+  padding: 30px 30px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -289,9 +292,35 @@ select {
   font-size: 15px;
   font-weight: 500;
 }
-.playerHit{
+.playerHit {
   color: lightgreen;
 }
-.playerMiss{
+.playerMiss {
   color: red;
+}
+/* mainMatrix */
+.yourboard,
+.computerboard {
+  flex: 1;
+}
+.yourboardTop,
+.computerboardTop {
+  color: #aeb8c5;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 2px 10px;
+}
+.currPlayerName {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  color: lawngreen;
+  text-shadow:
+    0 0 5px green,
+    0 0 10px green,
+    0 0 20px green;
+}
+.hidden {
+  display: none;
 }

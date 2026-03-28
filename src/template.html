@@ -20,7 +20,7 @@
         </div>
       </div>
     </div>
-    <div class="fleetSetup">
+    <div class="fleetSetup hidden">
       <div class="fleetSetupTop">PLACEMENT PHASE</div>
       <div class="setUp">
         <div class="info">
@@ -108,7 +108,7 @@
         </div>
       </div>
     </div>
-    <div class="gameWindow">
+    <div class="gameWindow hidden">
       <div class="gameTop">
         <div class="gameWindowtop">BATTLESHIP</div>
         <div class="gameTopMessage">STRATEGIC NAVAL COMBAT</div>
@@ -121,9 +121,7 @@
       <div class="mainGameContent">
         <div class="yourboard">
           <div class="yourboardTop">YOUR FLEET</div>
-          <div class="yourboardMatrix">
-            
-          </div>
+          <div class="yourboardMatrix"></div>
         </div>
         <div class="score">
           <div>
@@ -137,13 +135,13 @@
             <div class="fieldName">02 - SCORE</div>
             <div class="playerScore" id="player1">
               <div class="playerType">HUMAN:</div>
-              <div class="playerHit">HIT:</div>
-              <div class="playerMiss">MISS:</div>
+              <div class="playerHit">HIT: <span id="Hit1"></span></div>
+              <div class="playerMiss">MISS: <span id="Miss1"></span></div>
             </div>
             <div class="playerScore" id="player2">
               <div class="playerType">Computer:</div>
-              <div class="playerHit">HIT:</div>
-              <div class="playerMiss">MISS:</div>
+              <div class="playerHit">HIT: <span id="Hit2"></span></div>
+              <div class="playerMiss">MISS: <span id="Miss2"></span></div>
             </div>
           </div>
         </div>

@@ -69,7 +69,7 @@ function initGame() {
   initBoard(player2);
 }
 function getGameState() {
-  return { currentTurn, gameOver, winner };
+  return { currentTurn, gameOver, winner, player1, player2 };
 }
 let player1;
 let player2;
