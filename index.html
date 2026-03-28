@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BattleShip</title>
+  <script defer src="main.js"></script></head>
+  <body>
+    <div class="startWindow">
+      <div class="content">
+        <svg class="anchor-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M11 2a2 2 0 1 1 2 0v2.07a5.002 5.002 0 0 1 4 4.9v1.03h2l-3.5 3.5L12 10l-3.5 3.5L5 10h2V8.97a5.002 5.002 0 0 1 4-4.9V2zm1 10c.83 0 1.5.67 1.5 1.5V19a3.5 3.5 0 0 0 3.5-3.5V15h2v.5A5.5 5.5 0 0 1 12 21a5.5 5.5 0 0 1-7-5.5V15h2v.5A3.5 3.5 0 0 0 10.5 19v-5.5c0-.83.67-1.5 1.5-1.5z"
+          />
+        </svg>
+        <div class="contentBottom">
+          <div class="battleship-text">BATTLESHIP</div>
+          <div class="moto">STRATEGIC NAVAL COMBAT</div>
+          <button class="gamebnt">START BATTLE</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleetSetup hidden">
+      <div class="fleetSetupTop">PLACEMENT PHASE</div>
+      <div class="setUp">
+        <div class="info">
+          <div class="shipsInfo">
+            <div class="fieldName">01 - FLEET MANIFEST</div>
+            <div class="shipsLen">
+              <ul class="listOfShips">
+                <li class="currShip">
+                  <div class="ship">
+                    <span class="bullet"></span>
+                    <div class="currShipName">CARRIER</div>
+                  </div>
+                  <div class="lenContainer">
+                    <div class="dots">
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                    </div>
+                    <div class="count">x5</div>
+                  </div>
+                </li>
+                <li class="currShip">
+                  <div class="ship">
+                    <span class="bullet"></span>
+                    <div class="currShipName">BATTLESHIP</div>
+                  </div>
+                  <div class="lenContainer">
+                    <div class="dots">
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                    </div>
+                    <div class="count">x4</div>
+                  </div>
+                </li>
+                <li class="currShip">
+                  <div class="ship">
+                    <span class="bullet"></span>
+                    <div class="currShipName">SUBMARINE</div>
+                  </div>
+                  <div class="lenContainer">
+                    <div class="dots">
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                    </div>
+                    <div class="count">x3</div>
+                  </div>
+                </li>
+                <li class="currShip">
+                  <div class="ship">
+                    <span class="bullet"></span>
+                    <div class="currShipName">DESTROYER</div>
+                  </div>
+                  <div class="lenContainer">
+                    <div class="dots">
+                      <span class="spanDot"></span>
+                      <span class="spanDot"></span>
+                    </div>
+                    <div class="count">x2</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="divider">
+            <span class="line"></span>
+            <span class="dividerDot"></span>
+            <span class="line"></span>
+          </div>
+          <div class="action">
+            <div class="fieldName">02 - ACTIONS</div>
+            <div><button class="randomBnt">Random</button></div>
+          </div>
+          <div class="launchBattle">
+            <button class="launchbnt">LAUNCH BATTLE</button>
+          </div>
+        </div>
+        <div class="board">
+          <div class="boardTop">03 - YOUR FLEET</div>
+          <div class="boardMatrix"></div>
+        </div>
+      </div>
+    </div>
+    <div class="gameWindow hidden">
+      <div class="gameTop">
+        <div class="gameWindowtop">BATTLESHIP</div>
+        <div class="gameTopMessage">STRATEGIC NAVAL COMBAT</div>
+      </div>
+      <div class="divider">
+        <span class="line"></span>
+        <span class="dividerDot"></span>
+        <span class="line"></span>
+      </div>
+      <div class="mainGameContent">
+        <div class="yourboard">
+          <div class="yourboardTop">YOUR FLEET</div>
+          <div class="yourboardMatrix"></div>
+        </div>
+        <div class="score">
+          <div>
+            <div class="fieldName">01 - ACTIVE</div>
+            <div class="currPlayerName"></div>
+          </div>
+          <div class="divider">
+            <span class="line"></span>
+          </div>
+          <div>
+            <div class="fieldName">02 - SCORE</div>
+            <div class="playerScore" id="player1">
+              <div class="playerType">HUMAN:</div>
+              <div class="playerHit">HIT: <span id="Hit1"></span></div>
+              <div class="playerMiss">MISS: <span id="Miss1"></span></div>
+            </div>
+            <div class="playerScore" id="player2">
+              <div class="playerType">Computer:</div>
+              <div class="playerHit">HIT: <span id="Hit2"></span></div>
+              <div class="playerMiss">MISS: <span id="Miss2"></span></div>
+            </div>
+          </div>
+          <div class="divider">
+            <span class="line"></span>
+          </div>
+          <div>
+            <div class="fieldName">Current Status:</div>
+            <div class="currPlayerName gameStatus">Game On</div>
+          </div>
+          <div class="divider">
+            <span class="line"></span>
+          </div>
+          <div class="restartbntCont">
+            <button class="restartbnt">Restart</button>
+          </div>
+        </div>
+        <div class="computerboard">
+          <div class="computerboardTop">COMPUTER FLEET</div>
+          <div class="computerboardMatrix"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
