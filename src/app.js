@@ -76,4 +76,4 @@ let player2;
 let currentTurn;
 let gameOver;
 let winner;
-export { initGame, getGameState, initBoard };
+export { initGame, getGameState, initBoard, manualAtack,makeRandomAttack };

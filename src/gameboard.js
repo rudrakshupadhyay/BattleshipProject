@@ -8,7 +8,9 @@ export default class Gameboard {
       Array.from({ length: this.size }, () => null),
     );
     this.shipsList = [];
-    this.missedList = [];
+    this.missedElement = Array.from({ length: this.size }, () =>
+      Array.from({ length: this.size }, () => false),
+    );
     this.attackedElement = Array.from({ length: this.size }, () =>
       Array.from({ length: this.size }, () => false),
     );
@@ -42,11 +44,12 @@ export default class Gameboard {
   }
   receiveAttack(x, y) {
     if (x < 0 || x >= this.size || y < 0 || y >= this.size) return 'invalid';
-    if (this.attackedElement[x][y]) {
+    if (this.missedElement[x][y]) {
+      return 'invalid';
+    } else if (this.attackedElement[x][y]) {
       return 'invalid';
     } else if (this.matrix[x][y] === null) {
-      this.missedList.push([x, y]);
-      this.attackedElement[x][y] = true;
+      this.missedElement[x][y] = true;
       return 'miss';
     } else {
       this.matrix[x][y].hit();
@@ -61,6 +64,8 @@ export default class Gameboard {
     for (let r = 0; r < this.size; r++) {
       for (let c = 0; c < this.size; c++) {
         this.matrix[r][c] = null;
+        this.attackedElement[r][c] = false;
+        this.missedElement[r][c] = false;
       }
     }
     this.shipsList = [];

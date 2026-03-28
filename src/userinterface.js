@@ -1,5 +1,12 @@
-import { initGame, getGameState, initBoard } from './app.js';
+import {
+  initGame,
+  getGameState,
+  initBoard,
+  manualAtack,
+  makeRandomAttack,
+} from './app.js';
 initGame();
+
 function creatMatrix(element) {
   console.log(element);
   element.innerHTML = '';
@@ -13,7 +20,7 @@ function creatMatrix(element) {
     }
   }
 }
-function upDateCurrentPlayer() {
+function updateCurrentPlayer() {
   currPlayerName.textContent = getGameState().currentTurn.type;
 }
 function updateScore() {
@@ -28,10 +35,43 @@ function updateScore() {
   for (let it of ships2) {
     cnt2 += it.numhit;
   }
+  let missNum1 = 0;
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      if (state.player1.board.missedElement[r][c]) {
+        missNum1++;
+      }
+    }
+  }
+  let missNum2 = 0;
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      if (state.player2.board.missedElement[r][c]) {
+        missNum2++;
+      }
+    }
+  }
   Hit1.textContent = String(cnt1);
-  Miss1.textContent = state.player1.board.missedList.length;
+  Miss1.textContent = String(missNum1);
   Hit2.textContent = String(cnt2);
-  Miss2.textContent = state.player2.board.missedList.length;
+  Miss2.textContent = String(missNum2);
+}
+function updateWinner() {
+  if (getGameState().gameOver) {
+    gameStatus.textContent = `${getGameState().winner.type} is Winner`;
+  }
+}
+function disableMatrix(element) {
+  const cells = element.children;
+  for (let cell of cells) {
+    cell.classList.add('disable');
+  }
+}
+function enableMatrix(element) {
+  const cells = element.children;
+  for (let cell of cells) {
+    cell.classList.remove('disable');
+  }
 }
 function randerBoard(element, player) {
   const cells = element.children;
@@ -48,6 +88,36 @@ function randerBoard(element, player) {
     }
   }
 }
+function randerCurrentBoard(element, player) {
+  const cells = element.children;
+  for (let cell of cells) {
+    cell.classList.remove('missCell');
+    cell.classList.remove('attackedCell');
+  }
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      if (player.board.missedElement[r][c]) {
+        const index = r * 10 + c;
+        cells[index].classList.add('missCell');
+      }
+      if (player.board.attackedElement[r][c]) {
+        const index = r * 10 + c;
+        cells[index].classList.add('attackedCell');
+      }
+    }
+  }
+}
+function makeComputerAttack() {
+  if (getGameState().currentTurn.type !== 'computer') return;
+  const play1 = getGameState().player1;
+  const play2 = getGameState().player2;
+  let enemy = getGameState().currentTurn === play1 ? play2 : play1;
+  makeRandomAttack(enemy);
+  randerCurrentBoard(yourboardMatrix, enemy);
+  updateCurrentPlayer();
+  updateScore();
+  updateWinner();
+}
 const startWindow = document.querySelector('.startWindow');
 const gamebnt = document.querySelector('.gamebnt');
 const boardMatrix = document.querySelector('.boardMatrix');
@@ -58,10 +128,11 @@ const yourboardMatrix = document.querySelector('.yourboardMatrix');
 const computerboardMatrix = document.querySelector('.computerboardMatrix');
 const gameWindow = document.querySelector('.gameWindow');
 const currPlayerName = document.querySelector('.currPlayerName');
-const Hit1 = document.getElementById("Hit1");
-const Miss1 = document.getElementById("Miss1");
-const Hit2 = document.getElementById("Hit2");
-const Miss2 = document.getElementById("Miss2");
+const Hit1 = document.getElementById('Hit1');
+const Miss1 = document.getElementById('Miss1');
+const Hit2 = document.getElementById('Hit2');
+const Miss2 = document.getElementById('Miss2');
+const gameStatus = document.querySelector('.gameStatus');
 gamebnt.addEventListener('click', () => {
   startWindow.classList.add('hidden');
   fleetSetup.classList.remove('hidden');
@@ -76,11 +147,31 @@ launchbnt.addEventListener('click', () => {
   fleetSetup.classList.add('hidden');
   gameWindow.classList.remove('hidden');
 });
+computerboardMatrix.addEventListener('click', (e) => {
+  if (e.target.classList.contains('cell')) {
+    if (getGameState().currentTurn.type !== 'human') return;
+    const x = Number(e.target.dataset.row);
+    const y = Number(e.target.dataset.col);
+    const play1 = getGameState().player1;
+    const play2 = getGameState().player2;
+    let enemy = getGameState().currentTurn === play1 ? play2 : play1;
+    manualAtack(enemy, x, y);
+    randerCurrentBoard(computerboardMatrix, enemy);
+    updateCurrentPlayer();
+    updateScore();
+    updateWinner();
+    makeComputerAttack();
+  }
+});
+
 creatMatrix(boardMatrix);
 creatMatrix(yourboardMatrix);
 creatMatrix(computerboardMatrix);
 randerBoard(boardMatrix, getGameState().currentTurn);
 randerBoard(yourboardMatrix, getGameState().currentTurn);
-upDateCurrentPlayer();
+console.log(getGameState().player2.board.matrix);
+disableMatrix(yourboardMatrix);
+updateCurrentPlayer();
 updateScore();
+
 export { initGame, getGameState };

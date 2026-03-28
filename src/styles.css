@@ -246,6 +246,7 @@ select {
   aspect-ratio: 1/1;
   border: 1px solid white;
   border-radius: 5px;
+  position: relative;
 }
 .holdShip {
   background-color: white;
@@ -323,4 +324,21 @@ select {
 }
 .hidden {
   display: none;
+}
+.cell.missCell::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: lightblue;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cell.attackedCell{
+  background: red;
+}
+.gameStatus{
+  text-align: center;
 }
