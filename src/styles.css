@@ -336,9 +336,22 @@ select {
   left: 50%;
   transform: translate(-50%, -50%);
 }
-.cell.attackedCell{
+.cell.attackedCell {
   background: red;
 }
-.gameStatus{
+.gameStatus {
   text-align: center;
+}
+.restartbnt {
+  background-color: #070c18;
+  border: 5px solid rgb(60, 89, 109);
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #aeb8c5;
+  font-size: 15px;
+  font-weight: 700;
+}
+.restartbntCont{
+  display: flex;
+  justify-content: center;
 }

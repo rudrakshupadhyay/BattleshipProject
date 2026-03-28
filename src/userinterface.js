@@ -2,12 +2,12 @@ import {
   initGame,
   getGameState,
   initBoard,
-  manualAtack,
+  manualAttack,
   makeRandomAttack,
 } from './app.js';
 initGame();
 
-function creatMatrix(element) {
+function createMatrix(element) {
   console.log(element);
   element.innerHTML = '';
   for (let r = 0; r < 10; r++) {
@@ -59,21 +59,12 @@ function updateScore() {
 function updateWinner() {
   if (getGameState().gameOver) {
     gameStatus.textContent = `${getGameState().winner.type} is Winner`;
+  } else {
+    gameStatus.textContent = 'Game On';
   }
 }
-function disableMatrix(element) {
-  const cells = element.children;
-  for (let cell of cells) {
-    cell.classList.add('disable');
-  }
-}
-function enableMatrix(element) {
-  const cells = element.children;
-  for (let cell of cells) {
-    cell.classList.remove('disable');
-  }
-}
-function randerBoard(element, player) {
+
+function renderBoard(element, player) {
   const cells = element.children;
   const playetSize = player.board.size;
   for (let cell of cells) {
@@ -88,7 +79,7 @@ function randerBoard(element, player) {
     }
   }
 }
-function randerCurrentBoard(element, player) {
+function renderCurrentBoard(element, player) {
   const cells = element.children;
   for (let cell of cells) {
     cell.classList.remove('missCell');
@@ -113,7 +104,7 @@ function makeComputerAttack() {
   const play2 = getGameState().player2;
   let enemy = getGameState().currentTurn === play1 ? play2 : play1;
   makeRandomAttack(enemy);
-  randerCurrentBoard(yourboardMatrix, enemy);
+  renderCurrentBoard(yourboardMatrix, enemy);
   updateCurrentPlayer();
   updateScore();
   updateWinner();
@@ -133,6 +124,7 @@ const Miss1 = document.getElementById('Miss1');
 const Hit2 = document.getElementById('Hit2');
 const Miss2 = document.getElementById('Miss2');
 const gameStatus = document.querySelector('.gameStatus');
+const restartbnt = document.querySelector('.restartbnt');
 gamebnt.addEventListener('click', () => {
   startWindow.classList.add('hidden');
   fleetSetup.classList.remove('hidden');
@@ -140,8 +132,8 @@ gamebnt.addEventListener('click', () => {
 randomBnt.addEventListener('click', () => {
   const state = getGameState();
   initBoard(state.currentTurn);
-  randerBoard(boardMatrix, state.currentTurn);
-  randerBoard(yourboardMatrix, state.currentTurn);
+  renderBoard(boardMatrix, state.currentTurn);
+  renderBoard(yourboardMatrix, state.currentTurn);
 });
 launchbnt.addEventListener('click', () => {
   fleetSetup.classList.add('hidden');
@@ -155,22 +147,29 @@ computerboardMatrix.addEventListener('click', (e) => {
     const play1 = getGameState().player1;
     const play2 = getGameState().player2;
     let enemy = getGameState().currentTurn === play1 ? play2 : play1;
-    manualAtack(enemy, x, y);
-    randerCurrentBoard(computerboardMatrix, enemy);
+    manualAttack(enemy, x, y);
+    renderCurrentBoard(computerboardMatrix, enemy);
     updateCurrentPlayer();
     updateScore();
     updateWinner();
     makeComputerAttack();
   }
 });
-
-creatMatrix(boardMatrix);
-creatMatrix(yourboardMatrix);
-creatMatrix(computerboardMatrix);
-randerBoard(boardMatrix, getGameState().currentTurn);
-randerBoard(yourboardMatrix, getGameState().currentTurn);
+restartbnt.addEventListener('click', () => {
+  initGame();
+  renderBoard(yourboardMatrix, getGameState().currentTurn);
+  updateCurrentPlayer();
+  updateScore();
+  updateWinner();
+  renderCurrentBoard(yourboardMatrix, getGameState().player1);
+  renderCurrentBoard(computerboardMatrix, getGameState().player2);
+});
+createMatrix(boardMatrix);
+createMatrix(yourboardMatrix);
+createMatrix(computerboardMatrix);
+renderBoard(boardMatrix, getGameState().currentTurn);
+renderBoard(yourboardMatrix, getGameState().currentTurn);
 console.log(getGameState().player2.board.matrix);
-disableMatrix(yourboardMatrix);
 updateCurrentPlayer();
 updateScore();
 

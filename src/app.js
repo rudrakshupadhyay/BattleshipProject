@@ -50,7 +50,7 @@ function makeRandomAttack(player) {
   if (!gameOver) switchPlayer();
   return { x, y, currentstatus };
 }
-function manualAtack(player, x, y) {
+function manualAttack(player, x, y) {
   if (gameOver) return;
   if (currentTurn.type === 'computer') return;
   const status = attack(player, x, y);
@@ -76,4 +76,4 @@ let player2;
 let currentTurn;
 let gameOver;
 let winner;
-export { initGame, getGameState, initBoard, manualAtack,makeRandomAttack };
+export { initGame, getGameState, initBoard, manualAttack,makeRandomAttack };
